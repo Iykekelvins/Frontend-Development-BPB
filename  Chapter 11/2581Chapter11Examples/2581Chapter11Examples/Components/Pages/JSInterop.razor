@@ -1,0 +1,131 @@
+﻿@page "/js-interop"
+@rendermode InteractiveServer
+@inject IJSRuntime JSRuntime
+@implements IAsyncDisposable
+
+<PageTitle>JS Interop Examples</PageTitle>
+
+<h1>JavaScript Interop Examples</h1>
+
+<div class="example-section">
+    <h2>Calling Global JavaScript Function</h2>
+    <button @onclick="CallAlert">Call alert()</button>
+    <button @onclick="CallConsoleLog">Call console.log()</button>
+</div>
+
+<div class="example-section">
+    <h2>Importing ES6 Module</h2>
+    <button @onclick="CallModuleFunction">Call Module Function</button>
+    <button @onclick="CallSumFunction">Calculate Sum (5 + 7)</button>
+    <p>@moduleResult</p>
+</div>
+
+<div class="example-section">
+    <h2>Calling .NET from JavaScript</h2>
+    <p>Open browser console and type: <code>DotNet.invokeMethodAsync('BlazorExamples', 'NetAnnounce', 'Hello from JS')</code></p>
+    <p>Message from JS: @jsMessage</p>
+</div>
+
+@code {
+    private IJSObjectReference? module;
+    private string moduleResult = "";
+    private string jsMessage = "";
+    private DotNetObjectReference<JSInterop>? selfReference;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            module = await JSRuntime.InvokeAsync<IJSObjectReference>("import", "./scripts/myScript.js");
+            selfReference = DotNetObjectReference.Create(this);
+        }
+    }
+
+    private async Task CallAlert()
+    {
+        await JSRuntime.InvokeVoidAsync("alert", "Greeting from C#!");
+    }
+
+    private async Task CallConsoleLog()
+    {
+        await JSRuntime.InvokeVoidAsync("console.log", "Message from Blazor to console");
+    }
+
+    private async Task CallModuleFunction()
+    {
+        if (module != null)
+        {
+            await module.InvokeVoidAsync("notify", "Message from module");
+            moduleResult = "Module function called - check console";
+        }
+    }
+
+    private async Task CallSumFunction()
+    {
+        if (module != null)
+        {
+            var result = await module.InvokeAsync<int>("sum", 5, 7);
+            moduleResult = $"Sum result: {result}";
+        }
+    }
+
+    [JSInvokable("NetAnnounce")]
+    public static string Announce(string message)
+    {
+        Console.WriteLine("Announcement received: " + message);
+        return $"Received: {message}";
+    }
+
+    [JSInvokable("Notify")]
+    public void NotifyFromJs(string info)
+    {
+        jsMessage = $"Notification from JS: {info}";
+        StateHasChanged();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (module != null)
+        {
+            await module.DisposeAsync();
+        }
+        selfReference?.Dispose();
+    }
+}
+
+<style>
+    .example-section {
+        background: #f8f9fa;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+        .example-section h2 {
+            margin-top: 0;
+            color: #333;
+        }
+
+    button {
+        padding: 8px 16px;
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-right: 10px;
+        margin-bottom: 10px;
+    }
+
+        button:hover {
+            background-color: #0052a3;
+        }
+
+    code {
+        background-color: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: monospace;
+    }
+</style>

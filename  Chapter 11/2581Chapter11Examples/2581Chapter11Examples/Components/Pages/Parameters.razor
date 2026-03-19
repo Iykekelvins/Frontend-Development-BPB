@@ -1,0 +1,51 @@
+﻿@page "/parameters"
+@rendermode InteractiveServer
+
+<PageTitle>Parameters Examples</PageTitle>
+
+<h1>Parameters Examples</h1>
+
+<div class="example-section">
+    <h2>Component Parameters</h2>
+    <Message Text="Welcome to the site!" />
+    <Message Text="This is another message" />
+</div>
+
+<div class="example-section">
+    <h2>Two-Way Binding with Component</h2>
+    <CounterComponent @bind-Counter="parentCounterValue" />
+    <p>Parent counter value: @parentCounterValue</p>
+</div>
+
+<div class="example-section">
+    <h2>Cascading Parameters</h2>
+    <CascadingValue Value="CurrentTheme">
+        <ThemeConsumer />
+    </CascadingValue>
+</div>
+
+@code {
+    private int parentCounterValue = 0;
+    private ThemeInfo CurrentTheme = new() { BackgroundColor = "#e8f5e9", TextColor = "#2e7d32" };
+
+    public class ThemeInfo
+    {
+        public string BackgroundColor { get; set; } = "#ffffff";
+        public string TextColor { get; set; } = "#000000";
+    }
+}
+
+<style>
+    .example-section {
+        background: #f8f9fa;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+    .example-section h2 {
+        margin-top: 0;
+        color: #333;
+    }
+</style>

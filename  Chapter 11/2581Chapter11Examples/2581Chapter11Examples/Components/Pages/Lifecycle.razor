@@ -1,0 +1,128 @@
+﻿@page "/lifecycle"
+@rendermode InteractiveServer
+@implements IDisposable
+
+<PageTitle>Lifecycle Examples</PageTitle>
+
+<h1>Component Lifecycle</h1>
+
+<div class="example-section">
+    <h2>Lifecycle Events Log</h2>
+    <div class="log-container">
+        @foreach (var log in lifecycleLogs)
+        {
+            <div class="log-entry">@log</div>
+        }
+    </div>
+    <button @onclick="TriggerParameterChange">Trigger Parameter Change</button>
+    <button @onclick="ClearLogs">Clear Logs</button>
+</div>
+
+<div class="example-section">
+    <h2>Current State</h2>
+    <p>Component ID: @componentId</p>
+    <p>Render Count: @renderCount</p>
+    <p>Parameter Value: @parameterValue</p>
+</div>
+
+@code {
+    private List<string> lifecycleLogs = new();
+    private string componentId = Guid.NewGuid().ToString().Substring(0, 8);
+    private int renderCount = 0;
+    private int parameterValue = 0;
+
+    protected override void OnInitialized()
+    {
+        lifecycleLogs.Add($"[{DateTime.Now:HH:mm:ss}] OnInitialized called");
+        base.OnInitialized();
+    }
+
+    protected override Task OnInitializedAsync()
+    {
+        lifecycleLogs.Add($"[{DateTime.Now:HH:mm:ss}] OnInitializedAsync called");
+        return base.OnInitializedAsync();
+    }
+
+    protected override void OnParametersSet()
+    {
+        lifecycleLogs.Add($"[{DateTime.Now:HH:mm:ss}] OnParametersSet called (value: {parameterValue})");
+        base.OnParametersSet();
+    }
+
+    protected override Task OnParametersSetAsync()
+    {
+        lifecycleLogs.Add($"[{DateTime.Now:HH:mm:ss}] OnParametersSetAsync called");
+        return base.OnParametersSetAsync();
+    }
+
+    protected override void OnAfterRender(bool firstRender)
+    {
+        renderCount++;
+        lifecycleLogs.Add($"[{DateTime.Now:HH:mm:ss}] OnAfterRender called (firstRender: {firstRender}, count: {renderCount})");
+        base.OnAfterRender(firstRender);
+    }
+
+    protected override Task OnAfterRenderAsync(bool firstRender)
+    {
+        lifecycleLogs.Add($"[{DateTime.Now:HH:mm:ss}] OnAfterRenderAsync called (firstRender: {firstRender})");
+        return base.OnAfterRenderAsync(firstRender);
+    }
+
+    private void TriggerParameterChange()
+    {
+        parameterValue++;
+        lifecycleLogs.Add($"[{DateTime.Now:HH:mm:ss}] === Parameter changed to {parameterValue} ===");
+    }
+
+    private void ClearLogs()
+    {
+        lifecycleLogs.Clear();
+    }
+
+    public void Dispose()
+    {
+        lifecycleLogs.Add($"[{DateTime.Now:HH:mm:ss}] Dispose called");
+        Console.WriteLine($"Component {componentId} disposed");
+    }
+}
+
+<style>
+    .example-section {
+        background: #f8f9fa;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+    .log-container {
+        background: #fff;
+        border: 1px solid #ddd;
+        padding: 15px;
+        max-height: 400px;
+        overflow-y: auto;
+        font-family: monospace;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+    }
+
+    .log-entry {
+        margin-bottom: 5px;
+        padding: 5px;
+        border-bottom: 1px solid #eee;
+    }
+
+    button {
+        padding: 8px 16px;
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+
+        button:hover {
+            background-color: #0052a3;
+        }
+</style>

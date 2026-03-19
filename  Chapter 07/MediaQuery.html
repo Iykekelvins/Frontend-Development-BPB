@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Example from Document</title>
+  <style>
+    /* Example 1: Media query to hide sidebar */
+    @media (max-width: 600px) {
+      .sidebar {
+        display: none;
+      }
+    }
+
+    /* Example 2: Grid container */
+    .grid-container {
+      display: grid;
+      grid-template-columns: 200px 200px 200px;
+      grid-template-rows: auto auto;
+    }
+
+    /* Additional styles for visualization */
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+
+    .sidebar {
+      background-color: #3498db;
+      color: white;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+
+    .grid-container {
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    .grid-item {
+      background-color: #ecf0f1;
+      padding: 20px;
+      border: 1px solid #bdc3c7;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Examples from Document</h1>
+
+  <!-- Media Query Example -->
+  <div class="sidebar">
+    <h2>Sidebar</h2>
+    <p>This sidebar is hidden when the screen width is at most 600px (smartphone)</p>
+  </div>
+
+  <!-- Grid Example -->
+  <div class="grid-container">
+    <div class="grid-item">Item 1</div>
+    <div class="grid-item">Item 2</div>
+    <div class="grid-item">Item 3</div>
+    <div class="grid-item">Item 4</div>
+    <div class="grid-item">Item 5</div>
+    <div class="grid-item">Item 6</div>
+  </div>
+
+  <p style="margin-top: 20px; font-size: 14px; color: #7f8c8d;">
+    <strong>Try resizing the window:</strong><br>
+    - Width > 600px: sidebar visible<br>
+    - Width ≤ 600px: sidebar hidden<br>
+    - Grid: 3 columns of 200px with 2 automatic rows
+  </p>
+
+</body>
+</html>

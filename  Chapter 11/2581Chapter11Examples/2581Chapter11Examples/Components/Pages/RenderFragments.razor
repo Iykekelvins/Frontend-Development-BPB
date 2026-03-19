@@ -1,0 +1,42 @@
+﻿@page "/render-fragments"
+@rendermode InteractiveServer
+
+<PageTitle>RenderFragments Examples</PageTitle>
+
+<h1>RenderFragments Examples</h1>
+
+<div class="example-section">
+    <h2>Panel with ChildContent</h2>
+    <Panel>
+        <h3>Title</h3>
+        <p>Panel content goes here.</p>
+    </Panel>
+</div>
+
+<div class="example-section">
+    <h2>Card with Multiple RenderFragments</h2>
+    <Card>
+        <Header><h1>Card Title</h1></Header>
+        <ChildContent><p>Main card content.</p></ChildContent>
+        <Footer><em>Card footer</em></Footer>
+    </Card>
+</div>
+
+@code {
+    // No code needed for this example
+}
+
+<style>
+    .example-section {
+        background: #f8f9fa;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+    .example-section h2 {
+        margin-top: 0;
+        color: #333;
+    }
+</style>

@@ -1,0 +1,68 @@
+﻿@page "/event-handling"
+@rendermode InteractiveServer
+
+<PageTitle>Event Handling Examples</PageTitle>
+
+<h1>Event Handling Examples</h1>
+
+<div class="example-section">
+    <h2>Basic DOM Events</h2>
+    <button @onclick="ShowMessage">Click me</button>
+    <button @onclick="ShowCoordinates">Show coordinates</button>
+    <p>@eventMessage</p>
+</div>
+
+<div class="example-section">
+    <h2>EventCallback</h2>
+    <Popup Message="Delete the file?" Response="OnPopupResponse" />
+    <p>@popupResult</p>
+</div>
+
+@code {
+    private string eventMessage = "";
+    private string popupResult = "";
+
+    private void ShowMessage()
+    {
+        eventMessage = $"Button clicked at {DateTime.Now:HH:mm:ss}!";
+    }
+
+    private void ShowCoordinates(MouseEventArgs e)
+    {
+        eventMessage = $"Clicked at position {e.ClientX}, {e.ClientY}";
+    }
+
+    private void OnPopupResponse(bool confirmed)
+    {
+        popupResult = confirmed ? "User confirmed deletion" : "User cancelled";
+    }
+}
+
+<style>
+    .example-section {
+        background: #f8f9fa;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+    .example-section h2 {
+        margin-top: 0;
+        color: #333;
+    }
+
+    button {
+        padding: 8px 16px;
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+        margin-right: 10px;
+    }
+
+    button:hover {
+        background-color: #0052a3;
+    }
+</style>

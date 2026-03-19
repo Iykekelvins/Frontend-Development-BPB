@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JavaScript Asynchronous Programming Examples</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .section {
+      margin-bottom: 40px;
+      padding: 20px;
+      border: 1px solid #ddd;
+      background-color: #f9f9f9;
+    }
+
+    h2 {
+      margin-bottom: 15px;
+    }
+
+    pre {
+      background-color: #f4f4f4;
+      padding: 15px;
+      border-left: 3px solid #333;
+      overflow-x: auto;
+    }
+
+    button {
+      background-color: #0066cc;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      background-color: #0052a3;
+    }
+
+    .output {
+      background-color: #fff;
+      padding: 15px;
+      margin-top: 15px;
+      border: 1px solid #ddd;
+      min-height: 30px;
+      font-family: monospace;
+    }
+
+    #myList li {
+      padding: 10px;
+      margin: 5px 0;
+      background-color: #e3f2fd;
+      cursor: pointer;
+      border-radius: 3px;
+    }
+
+    #myList li:hover {
+      background-color: #bbdefb;
+    }
+
+    #outer {
+      padding: 30px;
+      background-color: #ffccbc;
+      cursor: pointer;
+    }
+
+    #inner {
+      padding: 20px;
+      background-color: #ffab91;
+      cursor: pointer;
+    }
+
+    #myButton {
+      background-color: #4caf50;
+      padding: 15px 30px;
+      font-size: 16px;
+    }
+
+    #myButton:hover {
+      background-color: #45a049;
+    }
+
+    #content {
+      border: 2px dashed #999;
+      padding: 20px;
+      min-height: 100px;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>JavaScript Asynchronous Programming Examples</h1>
+
+  <!-- Example 1: Call Stack -->
+  <div class="section">
+    <h2>Example 1: Call Stack</h2>
+    
+    <pre>function first() {
+  console.log("First");
+}
+function second() {
+  console.log("Second");
+}
+first();
+second();
+// Output:
+//   First
+//   Second</pre>
+
+    <button onclick="runExample1()">Run Example 1</button>
+    <div id="output1" class="output"></div>
+  </div>
+
+  <!-- Example 2: setTimeout (Web API) -->
+  <div class="section">
+    <h2>Example 2: setTimeout - Asynchronous Behavior</h2>
+    
+    <pre>console.log("Start");
+setTimeout(() => {
+  console.log("Timeout finished");
+}, 2000);
+console.log("End");
+// Output:
+//   Start
+//   End
+//   Timeout finished (after 2 seconds)</pre>
+
+    <button onclick="runExample2()">Run Example 2</button>
+    <div id="output2" class="output"></div>
+  </div>
+
+  <!-- Example 3: Microtask Queue -->
+  <div class="section">
+    <h2>Example 3: Microtask Queue (Promises)</h2>
+    
+    <pre>console.log("Me first!");
+Promise.resolve("Done").then(console.log);
+console.log("Me second!");
+// Output:
+//   Me first!
+//   Me second!
+//   Done</pre>
+
+    <button onclick="runExample3()">Run Example 3</button>
+    <div id="output3" class="output"></div>
+  </div>
+
+  <!-- Example 4: Macrotask vs Microtask -->
+  <div class="section">
+    <h2>Example 4: Macrotask vs Microtask Priority</h2>
+    
+    <pre>console.log("start");
+
+setTimeout(() => {
+  console.log("timeout");
+}, 0);
+
+Promise.resolve().then(() => {
+  console.log("microtask");
+});
+
+console.log("end");</pre>
+
+    <button onclick="runExample4()">Run Example 4</button>
+    <div id="output4" class="output"></div>
+  </div>
+
+  <!-- Example 5: Callback -->
+  <div class="section">
+    <h2>Example 5: Callback Pattern</h2>
+    
+    <pre>function handleResponse(response) {
+  console.log("Server response:", response);
+}
+
+makeRequest("https://example.com/api", handleResponse);
+console.log("Request sent, waiting for response...");</pre>
+
+    <button onclick="runExample5()">Run Example 5</button>
+    <div id="output5" class="output"></div>
+  </div>
+
+  <!-- Example 6: Callback Hell -->
+  <div class="section">
+    <h2>Example 6: Callback Hell (Nested Callbacks)</h2>
+    
+    <pre>getUser(id, function(user) {
+  getPosts(user.id, function(posts) {
+    displayPosts(posts, function() {
+      console.log("All posts displayed");
+    });
+  });
+});</pre>
+
+    <button onclick="runExample6()">Run Example 6</button>
+    <div id="output6" class="output"></div>
+  </div>
+
+  <!-- Example 7: Promise Chain -->
+  <div class="section">
+    <h2>Example 7: Promise Chain</h2>
+    
+    <pre>fetchData(url1)
+  .then(res1 => process(res1))
+  .then(res2 => saveToDB(res2))
+  .then(() => {
+    console.log("All done");
+  })
+  .catch(err => {
+    console.error("An error occurred:", err);
+  });</pre>
+
+    <button onclick="runExample7()">Run Example 7</button>
+    <div id="output7" class="output"></div>
+  </div>
+
+  <!-- Example 8: Promise Execution Order -->
+  <div class="section">
+    <h2>Example 8: Promise Execution Order</h2>
+    
+    <pre>let p = Promise.resolve();
+p.then(() => console.log("then"));
+console.log("done");
+// Output:
+//   done
+//   then</pre>
+
+    <button onclick="runExample8()">Run Example 8</button>
+    <div id="output8" class="output"></div>
+  </div>
+
+  <!-- Example 9: addEventListener -->
+  <div class="section">
+    <h2>Example 9: Event Listener</h2>
+    
+    <pre>const btn = document.getElementById("myButton");
+btn.addEventListener("click", function() {
+  alert("Button was clicked!");
+});</pre>
+
+    <button id="myButton">Click Me</button>
+    <div id="output9" class="output">Click the button above to trigger the event</div>
+  </div>
+
+  <!-- Example 10: Event Bubbling -->
+  <div class="section">
+    <h2>Example 10: Event Bubbling</h2>
+    
+    <pre>const outer = document.getElementById("outer");
+const inner = document.getElementById("inner");
+
+outer.addEventListener("click", function() {
+  console.log("Outer DIV clicked");
+});
+inner.addEventListener("click", function() {
+  console.log("Inner DIV clicked");
+});</pre>
+
+    <div id="outer">
+      Outer
+      <div id="inner">Inner (Click here to see bubbling)</div>
+    </div>
+    <div id="output10" class="output">Click on the inner div to see event bubbling</div>
+  </div>
+
+  <!-- Example 11: Event Delegation -->
+  <div class="section">
+    <h2>Example 11: Event Delegation</h2>
+    
+    <pre>const list = document.getElementById("myList");
+list.addEventListener("click", function(event) {
+  if (event.target.tagName === "LI") {
+    alert("You clicked: " + event.target.textContent);
+  }
+});</pre>
+
+    <ul id="myList">
+      <li>First item</li>
+      <li>Second item</li>
+      <li>Third item</li>
+    </ul>
+    <button onclick="addListItem()">Add New Item</button>
+    <div id="output11" class="output">Click on any list item</div>
+  </div>
+
+  <!-- Example 12: Dynamic Element Creation -->
+  <div class="section">
+    <h2>Example 12: Creating and Removing Elements</h2>
+    
+    <pre>// Create a new &lt;p&gt; element
+const newParagraph = document.createElement("p");
+newParagraph.textContent = "This is a new paragraph.";
+
+// Append to container
+const container = document.getElementById("content");
+container.appendChild(newParagraph);
+
+// Remove element
+newParagraph.remove();</pre>
+
+    <button onclick="createParagraph()">Create Paragraph</button>
+    <button onclick="removeParagraph()">Remove Last Paragraph</button>
+    <div id="content"></div>
+    <div id="output12" class="output">Use the buttons above to create/remove paragraphs</div>
+  </div>
+
+  <script>
+    // Example 1: Call Stack
+    function runExample1() {
+      const output = document.getElementById('output1');
+      output.innerHTML = '';
+      
+      function first() {
+        output.innerHTML += "First<br>";
+      }
+      function second() {
+        output.innerHTML += "Second<br>";
+      }
+      first();
+      second();
+    }
+
+    // Example 2: setTimeout
+    function runExample2() {
+      const output = document.getElementById('output2');
+      output.innerHTML = 'Start<br>';
+      
+      setTimeout(() => {
+        output.innerHTML += "Timeout finished<br>";
+      }, 2000);
+      
+      output.innerHTML += "End<br>";
+      output.innerHTML += "<em>(Wait 2 seconds for timeout...)</em><br>";
+    }
+
+    // Example 3: Microtask Queue
+    function runExample3() {
+      const output = document.getElementById('output3');
+      output.innerHTML = 'Me first!<br>';
+      
+      Promise.resolve("Done").then(result => {
+        output.innerHTML += result + "<br>";
+      });
+      
+      output.innerHTML += "Me second!<br>";
+    }
+
+    // Example 4: Macrotask vs Microtask
+    function runExample4() {
+      const output = document.getElementById('output4');
+      output.innerHTML = 'start<br>';
+      
+      setTimeout(() => {
+        output.innerHTML += "timeout<br>";
+      }, 0);
+      
+      Promise.resolve().then(() => {
+        output.innerHTML += "microtask<br>";
+      });
+      
+      output.innerHTML += "end<br>";
+    }
+
+    // Example 5: Callback
+    function runExample5() {
+      const output = document.getElementById('output5');
+      output.innerHTML = '';
+      
+      function handleResponse(response) {
+        output.innerHTML += "Server response: " + response + "<br>";
+      }
+      
+      function makeRequest(url, callback) {
+        setTimeout(() => {
+          callback("Data from " + url);
+        }, 1000);
+      }
+      
+      makeRequest("https://example.com/api", handleResponse);
+      output.innerHTML += "Request sent, waiting for response...<br>";
+    }
+
+    // Example 6: Callback Hell
+    function runExample6() {
+      const output = document.getElementById('output6');
+      output.innerHTML = '';
+      
+      function getUser(id, callback) {
+        setTimeout(() => callback({id: id, name: "User" + id}), 500);
+      }
+      
+      function getPosts(userId, callback) {
+        setTimeout(() => callback(["Post1", "Post2"]), 500);
+      }
+      
+      function displayPosts(posts, callback) {
+        setTimeout(() => {
+          output.innerHTML += "Posts: " + posts.join(", ") + "<br>";
+          callback();
+        }, 500);
+      }
+      
+      getUser(1, function(user) {
+        output.innerHTML += "Got user: " + user.name + "<br>";
+        getPosts(user.id, function(posts) {
+          displayPosts(posts, function() {
+            output.innerHTML += "All posts displayed<br>";
+          });
+        });
+      });
+    }
+
+    // Example 7: Promise Chain
+    function runExample7() {
+      const output = document.getElementById('output7');
+      output.innerHTML = '';
+      
+      function fetchData(url) {
+        return new Promise(resolve => {
+          setTimeout(() => resolve("Data from " + url), 500);
+        });
+      }
+      
+      function process(data) {
+        return new Promise(resolve => {
+          setTimeout(() => resolve("Processed: " + data), 500);
+        });
+      }
+      
+      function saveToDB(data) {
+        return new Promise(resolve => {
+          setTimeout(() => resolve("Saved: " + data), 500);
+        });
+      }
+      
+      fetchData("url1")
+        .then(res1 => {
+          output.innerHTML += res1 + "<br>";
+          return process(res1);
+        })
+        .then(res2 => {
+          output.innerHTML += res2 + "<br>";
+          return saveToDB(res2);
+        })
+        .then(() => {
+          output.innerHTML += "All done<br>";
+        })
+        .catch(err => {
+          output.innerHTML += "An error occurred: " + err + "<br>";
+        });
+    }
+
+    // Example 8: Promise Execution Order
+    function runExample8() {
+      const output = document.getElementById('output8');
+      output.innerHTML = 'done<br>';
+      
+      let p = Promise.resolve();
+      p.then(() => {
+        output.innerHTML += "then<br>";
+      });
+    }
+
+    // Example 9: addEventListener
+    document.getElementById("myButton").addEventListener("click", function() {
+      const output = document.getElementById('output9');
+      output.innerHTML = "Button was clicked at " + new Date().toLocaleTimeString() + "<br>";
+    });
+
+    // Example 10: Event Bubbling
+    const outer = document.getElementById("outer");
+    const inner = document.getElementById("inner");
+    const output10 = document.getElementById("output10");
+
+    outer.addEventListener("click", function() {
+      output10.innerHTML += "Outer DIV clicked<br>";
+    });
+    
+    inner.addEventListener("click", function() {
+      output10.innerHTML += "Inner DIV clicked<br>";
+    });
+
+    // Example 11: Event Delegation
+    const list = document.getElementById("myList");
+    list.addEventListener("click", function(event) {
+      if (event.target.tagName === "LI") {
+        const output = document.getElementById('output11');
+        output.innerHTML = "You clicked: " + event.target.textContent + "<br>";
+      }
+    });
+
+    function addListItem() {
+      const newItem = document.createElement("li");
+      newItem.textContent = "Item " + (list.children.length + 1);
+      list.appendChild(newItem);
+      const output = document.getElementById('output11');
+      output.innerHTML = "New item added! Click on it to test event delegation.<br>";
+    }
+
+    // Example 12: Dynamic Element Creation
+    function createParagraph() {
+      const output = document.getElementById('output12');
+      const newParagraph = document.createElement("p");
+      newParagraph.textContent = "This is a new paragraph created at " + new Date().toLocaleTimeString();
+      newParagraph.style.padding = "10px";
+      newParagraph.style.backgroundColor = "#e8f5e9";
+      newParagraph.style.marginBottom = "5px";
+      
+      const container = document.getElementById("content");
+      container.appendChild(newParagraph);
+      
+      output.innerHTML = "Paragraph created!<br>";
+    }
+
+    function removeParagraph() {
+      const output = document.getElementById('output12');
+      const container = document.getElementById("content");
+      const paragraphs = container.getElementsByTagName("p");
+      
+      if (paragraphs.length > 0) {
+        paragraphs[paragraphs.length - 1].remove();
+        output.innerHTML = "Last paragraph removed!<br>";
+      } else {
+        output.innerHTML = "No paragraphs to remove!<br>";
+      }
+    }
+  </script>
+
+</body>
+</html>

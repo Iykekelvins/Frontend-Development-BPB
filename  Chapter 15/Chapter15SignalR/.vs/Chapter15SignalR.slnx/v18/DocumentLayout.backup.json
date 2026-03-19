@@ -1,0 +1,417 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\wwwroot\\signalr-demo.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\wwwroot\\signalr-demo.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\components\\pages\\chat.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\components\\pages\\chat.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\components\\pages\\signalrdemo.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\components\\pages\\signalrdemo.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\components\\pages\\restapi.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\components\\pages\\restapi.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\wwwroot\\js\\rest-client.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\wwwroot\\js\\rest-client.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\wwwroot\\js\\signalr-client.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\wwwroot\\js\\signalr-client.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\components\\pages\\home.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\components\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\services\\databroadcastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\services\\databroadcastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\hubs\\chathub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\hubs\\monitorhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\hubs\\monitorhub.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\hubs\\imonitorclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\hubs\\imonitorclient.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\minimalapiendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\minimalapiendpoints.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\controllers\\tasklistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\controllers\\tasklistcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\services\\taskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\services\\taskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\models\\message.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\models\\product.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\models\\taskentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\models\\taskentity.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|c:\\users\\drago\\onedrive - dominat3\\1_projects\\bpb - 2581 - front-end development\\final phase\\20260202_final_review_1\\code\\chapter15code\\chapter15signalr\\chapter15signalr\\services\\itaskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{46B3CBD9-AD91-0BA3-5834-E2F8EC2136ED}|Chapter15SignalR\\Chapter15SignalR.csproj|solutionrelative:chapter15signalr\\services\\itaskservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 22,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{e506b91c-c606-466a-90a9-123d1d1e12b3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{905da7d1-18fd-4a46-8d0f-a5ff58ada9de}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{c93a910a-0fa6-4307-93a4-f2bd61ec7828}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{79664857-03bf-4bca-aa54-ec998b3328f8}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:2:0:{d212f56b-c48a-434c-a121-1c5d80b59b9f}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Chat.razor",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Pages\\Chat.razor",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Components\\Pages\\Chat.razor",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Pages\\Chat.razor",
+              "RelativeToolTip": "Chapter15SignalR\\Components\\Pages\\Chat.razor",
+              "ViewState": "AgIAABUBAAAAAAAAAAAQwD8BAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T21:10:30.343Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "SignalRDemo.razor",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Pages\\SignalRDemo.razor",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Components\\Pages\\SignalRDemo.razor",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Pages\\SignalRDemo.razor",
+              "RelativeToolTip": "Chapter15SignalR\\Components\\Pages\\SignalRDemo.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAAcAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T21:01:17.893Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RestApi.razor",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Pages\\RestApi.razor",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Components\\Pages\\RestApi.razor",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Pages\\RestApi.razor",
+              "RelativeToolTip": "Chapter15SignalR\\Components\\Pages\\RestApi.razor",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAQAAAAdAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T20:58:52.047Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "signalr-demo.html",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\wwwroot\\signalr-demo.html",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\wwwroot\\signalr-demo.html",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\wwwroot\\signalr-demo.html",
+              "RelativeToolTip": "Chapter15SignalR\\wwwroot\\signalr-demo.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-02-03T20:56:19.769Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "rest-client.js",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\wwwroot\\js\\rest-client.js",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\wwwroot\\js\\rest-client.js",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\wwwroot\\js\\rest-client.js",
+              "RelativeToolTip": "Chapter15SignalR\\wwwroot\\js\\rest-client.js",
+              "ViewState": "AgIAAE8AAAAAAAAAAAAowIQAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-03T20:56:03.671Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "signalr-client.js",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\wwwroot\\js\\signalr-client.js",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\wwwroot\\js\\signalr-client.js",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\wwwroot\\js\\signalr-client.js",
+              "RelativeToolTip": "Chapter15SignalR\\wwwroot\\js\\signalr-client.js",
+              "ViewState": "AgIAACMAAAAAAAAAAAAowFgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-02-03T20:55:50.408Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Home.razor",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Pages\\Home.razor",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Components\\Pages\\Home.razor",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Pages\\Home.razor",
+              "RelativeToolTip": "Chapter15SignalR\\Components\\Pages\\Home.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T20:55:33.05Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Components\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Components\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "Chapter15SignalR\\Components\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-02-03T20:55:23.581Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Program.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Program.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Program.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Program.cs",
+              "ViewState": "AgIAACMAAAAAAAAAAAAowEwAAAAUAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:53:16.649Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "DataBroadcastService.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Services\\DataBroadcastService.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Services\\DataBroadcastService.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Services\\DataBroadcastService.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Services\\DataBroadcastService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:52:48.255Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "ChatHub.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Hubs\\ChatHub.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Hubs\\ChatHub.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Hubs\\ChatHub.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Hubs\\ChatHub.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:52:36.462Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "MonitorHub.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Hubs\\MonitorHub.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Hubs\\MonitorHub.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Hubs\\MonitorHub.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Hubs\\MonitorHub.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:52:24.529Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "IMonitorClient.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Hubs\\IMonitorClient.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Hubs\\IMonitorClient.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Hubs\\IMonitorClient.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Hubs\\IMonitorClient.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:52:09.842Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "MinimalApiEndpoints.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\MinimalApiEndpoints.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\MinimalApiEndpoints.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\MinimalApiEndpoints.cs",
+              "RelativeToolTip": "Chapter15SignalR\\MinimalApiEndpoints.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:51:56.856Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "TaskListController.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Controllers\\TaskListController.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Controllers\\TaskListController.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Controllers\\TaskListController.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Controllers\\TaskListController.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA7wD4AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:51:44.736Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "TaskService.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Services\\TaskService.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Services\\TaskService.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Services\\TaskService.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Services\\TaskService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAADYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:51:23.011Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "Message.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Models\\Message.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Models\\Message.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Models\\Message.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Models\\Message.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:48:54.673Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "Product.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Models\\Product.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Models\\Product.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Models\\Product.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Models\\Product.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:48:44.351Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "TaskEntity.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Models\\TaskEntity.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Models\\TaskEntity.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Models\\TaskEntity.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Models\\TaskEntity.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:47:49.649Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "ITaskService.cs",
+              "DocumentMoniker": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Services\\ITaskService.cs",
+              "RelativeDocumentMoniker": "Chapter15SignalR\\Services\\ITaskService.cs",
+              "ToolTip": "C:\\Users\\drago\\OneDrive - dominat3\\1_PROJECTS\\BPB - 2581 - Front-End Development\\Final Phase\\20260202_Final_review_1\\CODE\\Chapter15code\\Chapter15SignalR\\Chapter15SignalR\\Services\\ITaskService.cs",
+              "RelativeToolTip": "Chapter15SignalR\\Services\\ITaskService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-03T20:47:17.679Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

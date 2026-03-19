@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1.0">
+		<title>My First Page</title>
+		
+<style>
+	:root {
+	  --bg: if(media(prefers-color-scheme: dark), #121212, #ffffff);
+	  --fg: if(media(prefers-color-scheme: dark), #f0f0f0, #000000);
+	}
+	
+	body {
+	  background-color: var(--bg);
+	  color: var(--fg);
+	}
+</style>
+	</head>
+	<body>
+		<h1>Hello, World!</h1>
+		<p>This is my first HTML page.</p>
+	</body>
+</html>

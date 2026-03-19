@@ -1,0 +1,103 @@
+﻿@page "/razor-syntax"
+@rendermode InteractiveServer
+
+<PageTitle>Razor Syntax Examples</PageTitle>
+
+<h1>Razor Syntax Examples</h1>
+
+<div class="example-section">
+    <h2>Implicit Expressions</h2>
+    <p>Current date and time: @DateTime.Now</p>
+    <p>User name: @userName</p>
+</div>
+
+<div class="example-section">
+    <h2>Explicit Expressions</h2>
+    <p>Result: @(number1 + number2)</p>
+    <p>Age: @(userAge)</p>
+</div>
+
+<div class="example-section">
+    <h2>Code Blocks</h2>
+    @{
+        var greeting = "Hello, world!";
+        int currentYear = DateTime.Now.Year;
+    }
+    <p>@greeting The current year is @currentYear.</p>
+</div>
+
+<div class="example-section">
+    <h2>Conditionals</h2>
+    @if (isLoggedIn)
+    {
+        <p>User is logged in.</p>
+    }
+    else
+    {
+        <p>Guest user.</p>
+    }
+    <button @onclick="ToggleLogin">Toggle Login State</button>
+</div>
+
+<div class="example-section">
+    <h2>Loops</h2>
+    @foreach (var product in Products)
+    {
+        <p>Product: @product.Name - Price: @product.Price €</p>
+    }
+</div>
+
+@code {
+    private string userName = "Alice";
+    private int number1 = 10;
+    private int number2 = 20;
+    private int userAge = 33;
+    private bool isLoggedIn = true;
+
+    private List<Product> Products = new()
+    {
+        new Product { Name = "Laptop", Price = 999.99m },
+        new Product { Name = "Mouse", Price = 29.99m },
+        new Product { Name = "Keyboard", Price = 79.99m }
+    };
+
+    private void ToggleLogin()
+    {
+        isLoggedIn = !isLoggedIn;
+    }
+
+    public class Product
+    {
+        public string Name { get; set; }
+        public decimal Price { get; set; }
+    }
+}
+
+<style>
+    .example-section {
+        background: #f8f9fa;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+        .example-section h2 {
+            margin-top: 0;
+            color: #333;
+            font-size: 1.3rem;
+        }
+
+    button {
+        padding: 8px 16px;
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+        button:hover {
+            background-color: #0052a3;
+        }
+</style>

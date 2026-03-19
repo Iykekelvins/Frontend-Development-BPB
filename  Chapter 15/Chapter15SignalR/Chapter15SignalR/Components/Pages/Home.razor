@@ -1,0 +1,53 @@
+﻿@page "/"
+
+<PageTitle>Home</PageTitle>
+
+<h1>Frontend-Backend Communication Examples</h1>
+
+<p>Welcome to the Communication Examples application. This project demonstrates:</p>
+
+<div class="row mt-4">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5>REST API</h5>
+            </div>
+            <div class="card-body">
+                <h6>Controller-based API</h6>
+                <code>GET/POST/PUT/DELETE /api/v1/tasklist</code>
+                <hr />
+                <h6>Minimal API</h6>
+                <code>GET/POST/PUT/DELETE /api/v1/products</code>
+                <hr />
+                <a href="/rest-api" class="btn btn-primary">Explore REST APIs</a>
+                <a href="/swagger" class="btn btn-outline-primary">View Swagger</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h5>Real-Time Communication</h5>
+            </div>
+            <div class="card-body">
+                <h6>SignalR Hub</h6>
+                <p>Bidirectional communication with WebSocket fallback</p>
+                <hr />
+                <a href="/signalr" class="btn btn-success">Monitor Dashboard</a>
+                <a href="/chat" class="btn btn-success">Live Chat</a>
+                <a href="/signalr-demo.html" target="_blank" class="btn btn-outline-success">JavaScript Demo</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <h5>Key Concepts Demonstrated</h5>
+    <ul>
+        <li><strong>REST Principles:</strong> Stateless communication, resource-based URIs, HTTP methods</li>
+        <li><strong>WebSocket:</strong> Full-duplex communication</li>
+        <li><strong>SignalR:</strong> Automatic transport negotiation (WebSocket → SSE → Long Polling)</li>
+        <li><strong>Hub Architecture:</strong> Server push, groups, connection management</li>
+    </ul>
+</div>

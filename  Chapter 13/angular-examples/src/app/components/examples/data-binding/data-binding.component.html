@@ -1,0 +1,59 @@
+<div class="container">
+  <h1>Data Binding Examples</h1>
+
+  <div class="example-section">
+    <h2>Interpolation {{ '{' }}{{ '{' }} {{ '}' }}{{ '}' }}</h2>
+    <p>Welcome, {{ userName }}!</p>
+    <p>Current date: {{ currentDate | date:'medium' }}</p>
+  </div>
+
+  <div class="example-section">
+    <h2>Property Binding [property]</h2>
+    <img [src]="imageUrl" [alt]="imageAlt" [style.filter]="imageFilter" width="200">
+    <p>Image URL is bound to component property</p>
+    <button (click)="changeImage()">Change Image</button>
+  </div>
+
+  <div class="example-section">
+    <h2>Event Binding (event)</h2>
+    <button (click)="onButtonClick()">Click Me</button>
+    <button (click)="onButtonClickWithEvent($event)">Click with Event</button>
+    <p>{{ clickMessage }}</p>
+  </div>
+
+  <div class="example-section">
+    <h2>Two-Way Binding [(ngModel)]</h2>
+    <input [(ngModel)]="userInput" placeholder="Type something">
+    <p>You typed: {{ userInput }}</p>
+  </div>
+
+  <div class="example-section">
+    <h2>Class and Style Binding</h2>
+    <div
+      [class.active]="isActive"
+      [style.background-color]="backgroundColor"
+      [style.color]="textColor"
+      style="padding: 20px; border-radius: 4px;">
+      This div has dynamic classes and styles
+    </div>
+    <button (click)="toggleActive()">Toggle Active</button>
+    <button (click)="changeColors()">Change Colors</button>
+  </div>
+
+  <div class="example-section">
+    <h2>Structural Directives</h2>
+    @if (isVisible) {
+      <div>
+        <p>This content is conditionally rendered</p>
+      </div>
+    }
+    <button (click)="toggleVisibility()">Toggle Visibility</button>
+
+     <h3>List with {{ '@for' }}</h3> 
+    <ul>
+      @for (item of items; track item; let i = $index) {
+        <li>{{ i + 1 }}. {{ item }}</li>
+      }
+    </ul>
+  </div>
+</div>

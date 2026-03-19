@@ -1,0 +1,340 @@
+﻿@page "/signalr"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.SignalR.Client
+@using CommunicationExamples.Models
+@using CommunicationExamples.Hubs
+@inject NavigationManager Navigation
+@implements IAsyncDisposable
+
+<PageTitle>SignalR Demo</PageTitle>
+
+<h1>SignalR Real-Time Monitor</h1>
+
+<div class="alert alert-info">
+    <h5>SignalR Features Demonstrated</h5>
+    <ul>
+        <li><strong>Automatic Transport:</strong> WebSocket → SSE → Long Polling</li>
+        <li><strong>Server Push:</strong> Real-time sensor data broadcast every 5 seconds</li>
+        <li><strong>Bidirectional:</strong> Client can send data to server</li>
+        <li><strong>Groups:</strong> Join groups to receive targeted messages</li>
+    </ul>
+</div>
+
+<div class="row mb-3">
+    <div class="col-md-12">
+        <div class="card">
+            <div class="card-header" style="background-color: @(isConnected ? "#28a745" : "#dc3545"); color: white;">
+                <h5>Connection Status: @connectionStatus</h5>
+                @if (!string.IsNullOrEmpty(connectionId))
+                {
+                    <small>Connection ID: @connectionId</small>
+                }
+            </div>
+            <div class="card-body">
+                @if (!isConnected)
+                {
+                    <button class="btn btn-success" @onclick="Connect">Connect to Hub</button>
+                }
+                else
+                {
+                    <button class="btn btn-danger" @onclick="Disconnect">Disconnect</button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+@if (isConnected)
+{
+    <div class="row mb-3">
+        <div class="col-md-4">
+            <div class="card sensor-card">
+                <div class="card-body text-center">
+                    <h6>Temperature</h6>
+                    <div class="sensor-value">@temperature.ToString("F2") °C</div>
+                    <small class="text-muted">Last update: @lastUpdate.ToString("HH:mm:ss")</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card sensor-card">
+                <div class="card-body text-center">
+                    <h6>Humidity</h6>
+                    <div class="sensor-value">@humidity.ToString("F2") %</div>
+                    <small class="text-muted">Last update: @lastUpdate.ToString("HH:mm:ss")</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card sensor-card">
+                <div class="card-body text-center">
+                    <h6>Pressure</h6>
+                    <div class="sensor-value">@pressure.ToString("F2") hPa</div>
+                    <small class="text-muted">Last update: @lastUpdate.ToString("HH:mm:ss")</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5>Send Data to Server</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <label>Sensor ID:</label>
+                        <input type="text" class="form-control" @bind="customSensorId" />
+                    </div>
+                    <div class="mb-2">
+                        <label>Value:</label>
+                        <input type="number" step="0.01" class="form-control" @bind="customSensorValue" />
+                    </div>
+                    <button class="btn btn-primary" @onclick="SendReading">Send Reading</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card">
+                <div class="card-header bg-success text-white">
+                    <h5>Send Message</h5>
+                </div>
+                <div class="card-body">
+                    <div class="mb-2">
+                        <label>Message:</label>
+                        <input type="text" class="form-control" @bind="customMessage" />
+                    </div>
+                    <button class="btn btn-success" @onclick="SendMessage">Send Message</button>
+                    <button class="btn btn-info" @onclick="JoinGroup">Join VIP Group</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-header bg-secondary text-white">
+            <h5>Message Log</h5>
+        </div>
+        <div class="card-body">
+            <div class="message-log">
+                @foreach (var msg in messages)
+                {
+                    <div class="message-entry">@msg</div>
+                }
+            </div>
+            <button class="btn btn-sm btn-secondary mt-2" @onclick="ClearMessages">Clear Log</button>
+        </div>
+    </div>
+}
+
+<style>
+    .sensor-card {
+        border: 2px solid #007bff;
+        margin-bottom: 15px;
+    }
+
+    .sensor-value {
+        font-size: 2.5rem;
+        font-weight: bold;
+        color: #007bff;
+        margin: 10px 0;
+    }
+
+    .message-log {
+        max-height: 300px;
+        overflow-y: auto;
+        background-color: #f8f9fa;
+        padding: 10px;
+        border-radius: 4px;
+        font-family: monospace;
+        font-size: 0.85rem;
+    }
+
+    .message-entry {
+        padding: 5px 0;
+        border-bottom: 1px solid #dee2e6;
+    }
+</style>
+
+@code {
+    private HubConnection? hubConnection;
+    private bool isConnected = false;
+    private string connectionStatus = "Disconnected";
+    private string connectionId = string.Empty;
+
+    private double temperature = 0;
+    private double humidity = 0;
+    private double pressure = 0;
+    private DateTime lastUpdate = DateTime.Now;
+
+    private string customSensorId = "custom";
+    private double customSensorValue = 42.0;
+    private string customMessage = "Hello from Blazor!";
+
+    private List<string> messages = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        await Connect();
+    }
+
+    private async Task Connect()
+    {
+        try
+        {
+            hubConnection = new HubConnectionBuilder()
+                .WithUrl(Navigation.ToAbsoluteUri("/monitorhub"))
+                .WithAutomaticReconnect()
+                .Build();
+
+            hubConnection.On<string>("GetId", (id) =>
+            {
+                connectionId = id;
+                AddMessage($"Connected with ID: {id}");
+                InvokeAsync(StateHasChanged);
+            });
+
+            hubConnection.On<string, double>("ReceiveUpdate", (sensorId, value) =>
+            {
+                lastUpdate = DateTime.Now;
+
+                switch (sensorId.ToLower())
+                {
+                    case "temperature":
+                        temperature = value;
+                        break;
+                    case "humidity":
+                        humidity = value;
+                        break;
+                    case "pressure":
+                        pressure = value;
+                        break;
+                }
+
+                AddMessage($"Sensor update: {sensorId} = {value:F2}");
+                InvokeAsync(StateHasChanged);
+            });
+
+            hubConnection.On<string>("ReceiveMessage", (message) =>
+            {
+                AddMessage($"Message: {message}");
+                InvokeAsync(StateHasChanged);
+            });
+
+            hubConnection.Reconnecting += (error) =>
+            {
+                connectionStatus = "Reconnecting...";
+                isConnected = false;
+                InvokeAsync(StateHasChanged);
+                return Task.CompletedTask;
+            };
+
+            hubConnection.Reconnected += (connectionId) =>
+            {
+                connectionStatus = "Connected";
+                isConnected = true;
+                AddMessage("Reconnected successfully");
+                InvokeAsync(StateHasChanged);
+                return Task.CompletedTask;
+            };
+
+            hubConnection.Closed += (error) =>
+            {
+                connectionStatus = "Disconnected";
+                isConnected = false;
+                InvokeAsync(StateHasChanged);
+                return Task.CompletedTask;
+            };
+
+            await hubConnection.StartAsync();
+            connectionStatus = "Connected";
+            isConnected = true;
+            AddMessage("Connected to SignalR hub");
+        }
+        catch (Exception ex)
+        {
+            connectionStatus = $"Error: {ex.Message}";
+            AddMessage($"Connection error: {ex.Message}");
+        }
+    }
+
+    private async Task Disconnect()
+    {
+        if (hubConnection != null)
+        {
+            await hubConnection.StopAsync();
+            isConnected = false;
+            connectionStatus = "Disconnected";
+            AddMessage("Disconnected from hub");
+        }
+    }
+
+    private async Task SendReading()
+    {
+        if (hubConnection != null && isConnected)
+        {
+            try
+            {
+                await hubConnection.SendAsync("SendReading", customSensorId, customSensorValue);
+                AddMessage($"Sent reading: {customSensorId} = {customSensorValue}");
+            }
+            catch (Exception ex)
+            {
+                AddMessage($"Error sending reading: {ex.Message}");
+            }
+        }
+    }
+
+    private async Task SendMessage()
+    {
+        if (hubConnection != null && isConnected)
+        {
+            try
+            {
+                await hubConnection.SendAsync("SendMessage", customMessage);
+                AddMessage($"Sent message: {customMessage}");
+            }
+            catch (Exception ex)
+            {
+                AddMessage($"Error sending message: {ex.Message}");
+            }
+        }
+    }
+
+    private async Task JoinGroup()
+    {
+        if (hubConnection != null && isConnected)
+        {
+            try
+            {
+                await hubConnection.SendAsync("AddClientToGroup", "VIP");
+                AddMessage("Joined VIP group");
+            }
+            catch (Exception ex)
+            {
+                AddMessage($"Error joining group: {ex.Message}");
+            }
+        }
+    }
+
+    private void AddMessage(string message)
+    {
+        messages.Insert(0, $"[{DateTime.Now:HH:mm:ss}] {message}");
+        if (messages.Count > 50) messages.RemoveAt(messages.Count - 1);
+    }
+
+    private void ClearMessages()
+    {
+        messages.Clear();
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (hubConnection != null)
+        {
+            await hubConnection.DisposeAsync();
+        }
+    }
+}

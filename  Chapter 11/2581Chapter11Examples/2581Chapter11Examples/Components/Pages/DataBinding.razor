@@ -1,0 +1,70 @@
+﻿@page "/data-binding"
+@rendermode InteractiveServer
+
+<PageTitle>Data Binding Examples</PageTitle>
+
+<h1>Data Binding Examples</h1>
+
+<div class="example-section">
+    <h2>One-Way Binding</h2>
+    <p>Welcome, @UserName!</p>
+    <button @onclick="ChangeUserName">Change User Name</button>
+</div>
+
+<div class="example-section">
+    <h2>Two-Way Binding (HTML Input)</h2>
+    <input @bind="userName" />
+    <p>You typed: @userName</p>
+</div>
+
+<div class="example-section">
+    <h2>Two-Way Binding with Component</h2>
+    <TextInput @bind-Text="@message" />
+    <p>Echo: @message</p>
+</div>
+
+@code {
+    private string UserName = "John";
+    private string userName = "";
+    private string message = "Hello";
+
+    private void ChangeUserName()
+    {
+        UserName = UserName == "John" ? "Jane" : "John";
+    }
+}
+
+<style>
+    .example-section {
+        background: #f8f9fa;
+        padding: 20px;
+        margin-bottom: 20px;
+        border-radius: 8px;
+        border: 1px solid #dee2e6;
+    }
+
+    .example-section h2 {
+        margin-top: 0;
+        color: #333;
+    }
+
+    input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        margin-right: 10px;
+    }
+
+    button {
+        padding: 8px 16px;
+        background-color: #0066cc;
+        color: white;
+        border: none;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #0052a3;
+    }
+</style>

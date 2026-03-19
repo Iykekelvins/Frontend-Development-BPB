@@ -1,0 +1,360 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalR JavaScript Demo</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/microsoft-signalr/8.0.0/signalr.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .status {
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+
+            .status.connected {
+                background-color: #d4edda;
+                color: #155724;
+            }
+
+            .status.error {
+                background-color: #f8d7da;
+                color: #721c24;
+            }
+
+            .status.connecting {
+                background-color: #fff3cd;
+                color: #856404;
+            }
+
+        .sensors {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .sensor-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            border: 2px solid #dee2e6;
+        }
+
+            .sensor-card h3 {
+                margin-bottom: 10px;
+                color: #495057;
+            }
+
+        .sensor-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #007bff;
+        }
+
+        .controls {
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 10px 20px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+            button:hover {
+                background-color: #0056b3;
+            }
+
+            button:disabled {
+                background-color: #6c757d;
+                cursor: not-allowed;
+            }
+
+        input[type="text"],
+        input[type="number"] {
+            padding: 8px;
+            margin-right: 10px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+        }
+
+        .messages {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 4px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .message {
+            padding: 5px 0;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+
+        pre {
+            background-color: #f4f4f4;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>SignalR JavaScript Client Demo</h1>
+
+        <div id="status" class="status connecting">Connecting...</div>
+
+        <div class="sensors">
+            <div class="sensor-card">
+                <h3>Temperature</h3>
+                <div class="sensor-value">
+                    <span id="temperature">--</span> °C
+                </div>
+            </div>
+            <div class="sensor-card">
+                <h3>Humidity</h3>
+                <div class="sensor-value">
+                    <span id="humidity">--</span> %
+                </div>
+            </div>
+            <div class="sensor-card">
+                <h3>Pressure</h3>
+                <div class="sensor-value">
+                    <span id="pressure">--</span> hPa
+                </div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <h3>Send Data to Server</h3>
+            <input type="text" id="sensorId" placeholder="Sensor ID" value="custom">
+            <input type="number" id="sensorValue" placeholder="Value" value="42" step="0.01">
+            <button onclick="sendReading()" id="btnSendReading">Send Reading</button>
+
+            <br><br>
+
+            <input type="text" id="messageText" placeholder="Message" value="Hello from JavaScript!">
+            <button onclick="sendMessage()" id="btnSendMessage">Send Message</button>
+
+            <br><br>
+
+            <button onclick="joinGroup('VIP')" id="btnJoinGroup">Join VIP Group</button>
+            <button onclick="reconnect()" id="btnReconnect">Reconnect</button>
+        </div>
+
+        <div>
+            <h3>Messages</h3>
+            <div id="messages" class="messages"></div>
+        </div>
+
+        <div style="margin-top: 30px;">
+            <h3>Code Example</h3>
+            <pre><code>// Create connection
+const connection = new signalR.HubConnectionBuilder()
+    .withUrl("/monitorhub")
+    .withAutomaticReconnect()
+    .build();
+
+// Register handlers
+connection.on("ReceiveUpdate", (sensorId, value) => {
+    console.log(`${sensorId}: ${value}`);
+});
+
+// Start connection
+await connection.start();
+
+// Send data
+await connection.invoke("SendReading", "temp", 25.5);</code></pre>
+        </div>
+    </div>
+
+    <script>
+        let connection = null;
+
+        // Create connection
+        function createConnection() {
+            connection = new signalR.HubConnectionBuilder()
+                .withUrl("/monitorhub")
+                .withAutomaticReconnect()
+                .configureLogging(signalR.LogLevel.Information)
+                .build();
+
+            // Event handlers
+            connection.on("GetId", (id) => {
+                console.log("Connection ID:", id);
+                updateStatus("Connected: " + id, "connected");
+            });
+
+            connection.on("ReceiveUpdate", (sensorId, value) => {
+                console.log(`${sensorId}: ${value}`);
+                const el = document.getElementById(sensorId);
+                if (el) {
+                    el.textContent = value.toFixed(2);
+                }
+            });
+
+            connection.on("ReceiveMessage", (message) => {
+                addMessage(message);
+            });
+
+            connection.onreconnecting((error) => {
+                console.log("Reconnecting...", error);
+                updateStatus("Reconnecting...", "connecting");
+                disableButtons(true);
+            });
+
+            connection.onreconnected((connectionId) => {
+                console.log("Reconnected:", connectionId);
+                updateStatus("Reconnected: " + connectionId, "connected");
+                disableButtons(false);
+            });
+
+            connection.onclose((error) => {
+                console.log("Connection closed", error);
+                updateStatus("Disconnected" + (error ? ": " + error : ""), "error");
+                disableButtons(true);
+            });
+        }
+
+        // Start connection
+        async function start() {
+            try {
+                updateStatus("Connecting...", "connecting");
+                await connection.start();
+                console.log("SignalR Connected");
+                disableButtons(false);
+            } catch (err) {
+                console.error("Connection error:", err);
+                updateStatus("Error: " + err.message, "error");
+                disableButtons(true);
+                setTimeout(start, 5000);
+            }
+        }
+
+        async function sendReading() {
+            const sensorId = document.getElementById("sensorId").value;
+            const value = parseFloat(document.getElementById("sensorValue").value);
+
+            if (!connection || connection.state !== signalR.HubConnectionState.Connected) {
+                addMessage("Not connected to hub");
+                return;
+            }
+
+            try {
+                await connection.invoke("SendReading", sensorId, value);
+                addMessage(`Sent reading: ${sensorId} = ${value}`);
+            } catch (err) {
+                console.error("Send error:", err);
+                addMessage("Error: " + err.message);
+            }
+        }
+
+        async function sendMessage() {
+            const message = document.getElementById("messageText").value;
+
+            if (!connection || connection.state !== signalR.HubConnectionState.Connected) {
+                addMessage("Not connected to hub");
+                return;
+            }
+
+            try {
+                await connection.invoke("SendMessage", message);
+            } catch (err) {
+                console.error("Send error:", err);
+                addMessage("Error: " + err.message);
+            }
+        }
+
+        async function joinGroup(groupName) {
+            if (!connection || connection.state !== signalR.HubConnectionState.Connected) {
+                addMessage("Not connected to hub");
+                return;
+            }
+
+            try {
+                await connection.invoke("AddClientToGroup", groupName);
+                addMessage(`Joined group: ${groupName}`);
+            } catch (err) {
+                console.error("Join group error:", err);
+                addMessage("Error: " + err.message);
+            }
+        }
+
+        async function reconnect() {
+            if (connection) {
+                await connection.stop();
+            }
+            createConnection();
+            await start();
+        }
+
+        function updateStatus(text, className) {
+            const el = document.getElementById("status");
+            el.textContent = text;
+            el.className = "status " + className;
+        }
+
+        function addMessage(text) {
+            const messagesEl = document.getElementById("messages");
+            const div = document.createElement("div");
+            div.className = "message";
+            div.textContent = `[${new Date().toLocaleTimeString()}] ${text}`;
+            messagesEl.appendChild(div);
+            messagesEl.scrollTop = messagesEl.scrollHeight;
+        }
+
+        function disableButtons(disabled) {
+            document.getElementById("btnSendReading").disabled = disabled;
+            document.getElementById("btnSendMessage").disabled = disabled;
+            document.getElementById("btnJoinGroup").disabled = disabled;
+        }
+
+        // Auto-start on load
+        window.addEventListener('load', () => {
+            createConnection();
+            start();
+        });
+    </script>
+</body>
+</html>

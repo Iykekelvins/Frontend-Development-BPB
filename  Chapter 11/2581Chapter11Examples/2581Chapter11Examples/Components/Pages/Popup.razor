@@ -1,0 +1,45 @@
+﻿<div class="popup">
+    <p>@Message</p>
+    <button @onclick="() => Response.InvokeAsync(true)">
+        OK
+    </button>
+    <button @onclick="() => Response.InvokeAsync(false)" class="cancel">
+        Cancel
+    </button>
+</div>
+
+@code {
+    [Parameter]
+    public string Message { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback<bool> Response { get; set; }
+}
+
+<style>
+    .popup {
+        padding: 20px;
+        background-color: #fff;
+        border: 2px solid #0066cc;
+        border-radius: 8px;
+        display: inline-block;
+    }
+
+        .popup button {
+            padding: 8px 16px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+
+            .popup button.cancel {
+                background-color: #f44336;
+            }
+
+            .popup button:hover {
+                opacity: 0.8;
+            }
+</style>

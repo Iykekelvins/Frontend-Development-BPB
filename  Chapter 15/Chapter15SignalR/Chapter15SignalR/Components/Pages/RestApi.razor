@@ -1,0 +1,345 @@
+﻿@page "/rest-api"
+@rendermode InteractiveServer
+@using Chapter15SignalR.Models
+@using CommunicationExamples.Models
+@* @inject HttpClient Http *@
+@inject NavigationManager Navigation
+
+<PageTitle>REST API Examples</PageTitle>
+
+<h1>REST API Examples</h1>
+
+<div class="alert alert-info">
+    <h5>REST Principles Demonstrated</h5>
+    <ul>
+        <li><strong>Stateless:</strong> Each request contains all necessary information</li>
+        <li><strong>Resource-based:</strong> URIs identify resources (tasks, products)</li>
+        <li><strong>HTTP Methods:</strong> GET (read), POST (create), PUT (update), DELETE (remove), PATCH (partial update)</li>
+        <li><strong>Status Codes:</strong> 200 OK, 201 Created, 404 Not Found, 400 Bad Request</li>
+    </ul>
+</div>
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h5>Tasks API (Controller-based)</h5>
+            </div>
+            <div class="card-body">
+                <h6>Endpoints:</h6>
+                <ul style="font-size: 0.9rem;">
+                    <li><code>GET /api/v1/tasklist</code></li>
+                    <li><code>GET /api/v1/tasklist/{id}</code></li>
+                    <li><code>POST /api/v1/tasklist</code></li>
+                    <li><code>PUT /api/v1/tasklist/{id}</code></li>
+                    <li><code>DELETE /api/v1/tasklist/{id}</code></li>
+                    <li><code>PATCH /api/v1/tasklist/{id}/complete</code></li>
+                </ul>
+
+                <button class="btn btn-primary btn-sm" @onclick="GetAllTasks">GET All Tasks</button>
+                <button class="btn btn-success btn-sm" @onclick="CreateTask">POST New Task</button>
+
+                @if (tasks.Any())
+                {
+                    <div class="mt-3">
+                        <h6>Tasks:</h6>
+                        @foreach (var task in tasks)
+                        {
+                            <div class="border p-2 mb-2" style="background-color: @(task.IsCompleted ? "#d4edda" : "#fff")">
+                                <strong>@task.Title</strong>
+                                <p style="margin: 0; font-size: 0.85rem;">@task.Description</p>
+                                <div class="mt-1">
+                                    <button class="btn btn-warning btn-sm" @onclick="() => UpdateTask(task.Id)">PUT Update</button>
+                                    <button class="btn btn-info btn-sm" @onclick="() => MarkComplete(task.Id)">PATCH Complete</button>
+                                    <button class="btn btn-danger btn-sm" @onclick="() => DeleteTask(task.Id)">DELETE</button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card mb-3">
+            <div class="card-header bg-success text-white">
+                <h5>Products API (Minimal API)</h5>
+            </div>
+            <div class="card-body">
+                <h6>Endpoints:</h6>
+                <ul style="font-size: 0.9rem;">
+                    <li><code>GET /api/v1/products</code></li>
+                    <li><code>GET /api/v1/products/{id}</code></li>
+                    <li><code>POST /api/v1/products</code></li>
+                    <li><code>PUT /api/v1/products/{id}</code></li>
+                    <li><code>DELETE /api/v1/products/{id}</code></li>
+                </ul>
+
+                <button class="btn btn-success btn-sm" @onclick="GetAllProducts">GET All Products</button>
+                <button class="btn btn-primary btn-sm" @onclick="CreateProduct">POST New Product</button>
+
+                @if (products.Any())
+                {
+                    <div class="mt-3">
+                        <h6>Products:</h6>
+                        @foreach (var product in products)
+                        {
+                            <div class="border p-2 mb-2">
+                                <strong>@product.Name</strong> - €@product.Price
+                                <p style="margin: 0; font-size: 0.85rem;">Category: @product.Category | Stock: @product.Stock</p>
+                                <div class="mt-1">
+                                    <button class="btn btn-warning btn-sm" @onclick="() => UpdateProduct(product.Id)">PUT Update</button>
+                                    <button class="btn btn-danger btn-sm" @onclick="() => DeleteProduct(product.Id)">DELETE</button>
+                                </div>
+                            </div>
+                        }
+                    </div>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-secondary text-white">
+        <h5>HTTP Response Log</h5>
+    </div>
+    <div class="card-body">
+        <div style="max-height: 300px; overflow-y: auto; font-family: monospace; font-size: 0.85rem; background-color: #f8f9fa; padding: 10px; border-radius: 4px;">
+            @foreach (var log in responseLogs)
+            {
+                <div style="margin-bottom: 5px; padding: 5px; border-bottom: 1px solid #dee2e6;">
+                    @log
+                </div>
+            }
+        </div>
+        <button class="btn btn-sm btn-secondary mt-2" @onclick="ClearLogs">Clear Log</button>
+    </div>
+</div>
+
+
+@code {
+    private HttpClient Http = null!;
+    private List<TaskEntity> tasks = new();
+    private List<Product> products = new();
+    private List<string> responseLogs = new();
+
+    protected override async Task OnInitializedAsync()
+    {
+        // Configure HttpClient base address
+        var baseUri = Navigation.BaseUri;
+        Http = new HttpClient { BaseAddress = new Uri(baseUri) };
+
+        await GetAllTasks();
+        await GetAllProducts();
+    }
+
+    // TASKS API (Controller-based)
+    private async Task GetAllTasks()
+    {
+        try
+        {
+            var response = await Http.GetAsync("/api/v1/tasklist");
+            LogResponse("GET /api/v1/tasklist", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                tasks = await response.Content.ReadFromJsonAsync<List<TaskEntity>>() ?? new();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError("GET /api/v1/tasklist", ex.Message);
+        }
+    }
+
+    private async Task CreateTask()
+    {
+        try
+        {
+            var newTask = new TaskEntity
+            {
+                Title = $"New Task {DateTime.Now:HH:mm:ss}",
+                Description = "Created via REST API POST"
+            };
+
+            var response = await Http.PostAsJsonAsync("/api/v1/tasklist", newTask);
+            LogResponse("POST /api/v1/tasklist", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await GetAllTasks();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError("POST /api/v1/tasklist", ex.Message);
+        }
+    }
+
+    private async Task UpdateTask(int id)
+    {
+        try
+        {
+            var task = tasks.FirstOrDefault(t => t.Id == id);
+            if (task == null) return;
+
+            task.Description = $"Updated at {DateTime.Now:HH:mm:ss}";
+
+            var response = await Http.PutAsJsonAsync($"/api/v1/tasklist/{id}", task);
+            LogResponse($"PUT /api/v1/tasklist/{id}", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await GetAllTasks();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError($"PUT /api/v1/tasklist/{id}", ex.Message);
+        }
+    }
+
+    private async Task MarkComplete(int id)
+    {
+        try
+        {
+            var response = await Http.PatchAsync($"/api/v1/tasklist/{id}/complete", null);
+            LogResponse($"PATCH /api/v1/tasklist/{id}/complete", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await GetAllTasks();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError($"PATCH /api/v1/tasklist/{id}/complete", ex.Message);
+        }
+    }
+
+    private async Task DeleteTask(int id)
+    {
+        try
+        {
+            var response = await Http.DeleteAsync($"/api/v1/tasklist/{id}");
+            LogResponse($"DELETE /api/v1/tasklist/{id}", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await GetAllTasks();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError($"DELETE /api/v1/tasklist/{id}", ex.Message);
+        }
+    }
+
+    // PRODUCTS API (Minimal API)
+    private async Task GetAllProducts()
+    {
+        try
+        {
+            var response = await Http.GetAsync("/api/v1/products");
+            LogResponse("GET /api/v1/products", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                products = await response.Content.ReadFromJsonAsync<List<Product>>() ?? new();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError("GET /api/v1/products", ex.Message);
+        }
+    }
+
+    private async Task CreateProduct()
+    {
+        try
+        {
+            var newProduct = new Product
+            {
+                Name = $"Product {DateTime.Now:HH:mm:ss}",
+                Price = new Random().Next(10, 1000),
+                Category = "Electronics",
+                Stock = 100
+            };
+
+            var response = await Http.PostAsJsonAsync("/api/v1/products", newProduct);
+            LogResponse("POST /api/v1/products", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await GetAllProducts();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError("POST /api/v1/products", ex.Message);
+        }
+    }
+
+    private async Task UpdateProduct(int id)
+    {
+        try
+        {
+            var product = products.FirstOrDefault(p => p.Id == id);
+            if (product == null) return;
+
+            product.Price += 10;
+
+            var response = await Http.PutAsJsonAsync($"/api/v1/products/{id}", product);
+            LogResponse($"PUT /api/v1/products/{id}", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await GetAllProducts();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError($"PUT /api/v1/products/{id}", ex.Message);
+        }
+    }
+
+    private async Task DeleteProduct(int id)
+    {
+        try
+        {
+            var response = await Http.DeleteAsync($"/api/v1/products/{id}");
+            LogResponse($"DELETE /api/v1/products/{id}", response.StatusCode);
+
+            if (response.IsSuccessStatusCode)
+            {
+                await GetAllProducts();
+            }
+        }
+        catch (Exception ex)
+        {
+            LogError($"DELETE /api/v1/products/{id}", ex.Message);
+        }
+    }
+
+    // Logging
+    private void LogResponse(string endpoint, System.Net.HttpStatusCode status)
+    {
+        var statusCode = (int)status;
+        var color = statusCode < 300 ? "green" : (statusCode < 400 ? "orange" : "red");
+        responseLogs.Insert(0, $"[{DateTime.Now:HH:mm:ss}] {endpoint} → {statusCode} {status}");
+        if (responseLogs.Count > 50) responseLogs.RemoveAt(responseLogs.Count - 1);
+    }
+
+    private void LogError(string endpoint, string error)
+    {
+        responseLogs.Insert(0, $"[{DateTime.Now:HH:mm:ss}] {endpoint} → ERROR: {error}");
+        if (responseLogs.Count > 50) responseLogs.RemoveAt(responseLogs.Count - 1);
+    }
+
+    private void ClearLogs()
+    {
+        responseLogs.Clear();
+    }
+}

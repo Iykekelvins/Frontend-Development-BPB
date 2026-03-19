@@ -1,0 +1,36 @@
+﻿<input @bind="Text" @bind:event="oninput" @onchange="OnTextChanged" />
+
+@code {
+    private string _text = string.Empty;
+
+    [Parameter]
+    public string Text
+    {
+        get => _text;
+        set
+        {
+            if (_text != value)
+            {
+                _text = value;
+            }
+        }
+    }
+
+    [Parameter]
+    public EventCallback<string> TextChanged { get; set; }
+
+    private async Task OnTextChanged(ChangeEventArgs e)
+    {
+        Text = e.Value?.ToString() ?? string.Empty;
+        await TextChanged.InvokeAsync(Text);
+    }
+}
+
+<style>
+    input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 300px;
+    }
+</style>

@@ -1,0 +1,41 @@
+﻿<div class="counter-component">
+    <p>Counter: @Counter</p>
+    <button @onclick="Increment">Add 1</button>
+</div>
+
+@code {
+    [Parameter]
+    public int Counter { get; set; }
+
+    [Parameter]
+    public EventCallback<int> CounterChanged { get; set; }
+
+    private async Task Increment()
+    {
+        Counter++;
+        await CounterChanged.InvokeAsync(Counter);
+    }
+}
+
+<style>
+    .counter-component {
+        padding: 15px;
+        background-color: #f0f0f0;
+        border-radius: 8px;
+        display: inline-block;
+    }
+
+        .counter-component button {
+            margin-top: 10px;
+            padding: 8px 16px;
+            background-color: #4caf50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+            .counter-component button:hover {
+                background-color: #45a049;
+            }
+</style>

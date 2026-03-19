@@ -1,0 +1,42 @@
+﻿<div class="card">
+    <header>@Header</header>
+    <section>@ChildContent</section>
+    <footer>@Footer</footer>
+</div>
+
+@code {
+    [Parameter]
+    public RenderFragment? Header { get; set; }
+
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+
+    [Parameter]
+    public RenderFragment? Footer { get; set; }
+}
+
+<style>
+    .card {
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        overflow: hidden;
+        background-color: white;
+    }
+
+        .card header {
+            background-color: #f0f0f0;
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .card section {
+            padding: 20px;
+        }
+
+        .card footer {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-top: 1px solid #ddd;
+            text-align: center;
+        }
+</style>

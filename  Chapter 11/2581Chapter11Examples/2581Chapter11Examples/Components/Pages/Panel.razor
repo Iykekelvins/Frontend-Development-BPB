@@ -1,0 +1,31 @@
+﻿<div class="panel">
+    <div class="panel-header">Panel Header</div>
+    <div class="panel-body">
+        @ChildContent
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public RenderFragment? ChildContent { get; set; }
+}
+
+<style>
+    .panel {
+        border: 2px solid #0066cc;
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    .panel-header {
+        background-color: #0066cc;
+        color: white;
+        padding: 15px;
+        font-weight: bold;
+    }
+
+    .panel-body {
+        padding: 20px;
+        background-color: white;
+    }
+</style>

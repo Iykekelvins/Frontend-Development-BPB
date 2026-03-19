@@ -1,0 +1,320 @@
+﻿@page "/chat"
+@rendermode InteractiveServer
+@using Microsoft.AspNetCore.SignalR.Client
+@using CommunicationExamples.Models
+@inject NavigationManager Navigation
+@implements IAsyncDisposable
+
+<PageTitle>Live Chat</PageTitle>
+
+<h1>SignalR Live Chat</h1>
+
+<div class="alert alert-info">
+    <h5>Real-Time Chat Features</h5>
+    <ul>
+        <li><strong>Bidirectional messaging:</strong> Send and receive messages in real-time</li>
+        <li><strong>User presence:</strong> See when users join and leave</li>
+        <li><strong>Broadcast:</strong> All connected clients receive all messages</li>
+        <li><strong>Persistent connection:</strong> Maintained via WebSocket</li>
+    </ul>
+</div>
+
+@if (!isConnected)
+{
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h5>Join Chat</h5>
+        </div>
+        <div class="card-body">
+            <div class="mb-3">
+                <label class="form-label">Enter your username:</label>
+                <input type="text" class="form-control" @bind="username" placeholder="Username"
+                       @onkeyup="HandleUsernameKeyPress" />
+            </div>
+            <button class="btn btn-primary" @onclick="JoinChat" disabled="@string.IsNullOrWhiteSpace(username)">
+                Join Chat
+            </button>
+        </div>
+    </div>
+}
+else
+{
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card chat-card">
+                <div class="card-header bg-success text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0">Chat Room</h5>
+                    <span class="badge bg-light text-dark">@onlineUsers.Count users online</span>
+                </div>
+                <div class="card-body">
+                    <div class="chat-messages" @ref="chatMessagesRef">
+                        @foreach (var msg in chatMessages)
+                        {
+                            <div class="chat-message @(msg.User == username ? "own-message" : "")">
+                                <div class="message-header">
+                                    <strong>@msg.User</strong>
+                                    <small class="text-muted">@msg.Timestamp.ToString("HH:mm:ss")</small>
+                                </div>
+                                <div class="message-content">
+                                    @msg.Content
+                                </div>
+                            </div>
+                        }
+                        @foreach (var notification in systemNotifications)
+                        {
+                            <div class="system-notification">
+                                @notification
+                            </div>
+                        }
+                    </div>
+                </div>
+                <div class="card-footer">
+                    <div class="input-group">
+                        <input type="text" class="form-control" @bind="messageInput"
+                               placeholder="Type a message..."
+                               @onkeyup="HandleMessageKeyPress"
+                               disabled="@(!isConnected)" />
+                        <button class="btn btn-primary" @onclick="SendMessageAsync"
+                                disabled="@(string.IsNullOrWhiteSpace(messageInput) || !isConnected)">
+                            Send
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5>Online Users</h5>
+                </div>
+                <div class="card-body">
+                    <ul class="list-group">
+                        @foreach (var user in onlineUsers)
+                        {
+                            <li class="list-group-item d-flex justify-content-between align-items-center">
+                                @user
+                                @if (user == username)
+                                {
+                                    <span class="badge bg-success">You</span>
+                                }
+                            </li>
+                        }
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header bg-danger text-white">
+                    <h5>Connection</h5>
+                </div>
+                <div class="card-body">
+                    <p><strong>Status:</strong> @connectionStatus</p>
+                    <p><strong>Username:</strong> @username</p>
+                    <button class="btn btn-danger btn-sm" @onclick="LeaveChat">Leave Chat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .chat-card {
+        height: 600px;
+        display: flex;
+        flex-direction: column;
+    }
+
+        .chat-card .card-body {
+            flex: 1;
+            overflow: hidden;
+            padding: 0;
+        }
+
+    .chat-messages {
+        height: 100%;
+        overflow-y: auto;
+        padding: 15px;
+        background-color: #f8f9fa;
+    }
+
+    .chat-message {
+        margin-bottom: 15px;
+        padding: 10px;
+        border-radius: 8px;
+        background-color: white;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    }
+
+        .chat-message.own-message {
+            background-color: #e3f2fd;
+            margin-left: 20%;
+        }
+
+    .message-header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 5px;
+        font-size: 0.85rem;
+    }
+
+    .message-content {
+        color: #333;
+        word-wrap: break-word;
+    }
+
+    .system-notification {
+        text-align: center;
+        padding: 8px;
+        margin: 10px 0;
+        background-color: #fff3cd;
+        border-radius: 4px;
+        font-size: 0.9rem;
+        color: #856404;
+    }
+
+    .list-group-item {
+        border: none;
+        border-bottom: 1px solid #dee2e6;
+    }
+</style>
+
+@code {
+    private HubConnection? hubConnection;
+    private bool isConnected = false;
+    private string connectionStatus = "Disconnected";
+    private string username = string.Empty;
+    private string messageInput = string.Empty;
+    private ElementReference chatMessagesRef;
+
+    private List<Message> chatMessages = new();
+    private List<string> systemNotifications = new();
+    private HashSet<string> onlineUsers = new();
+
+    private async Task JoinChat()
+    {
+        if (string.IsNullOrWhiteSpace(username))
+            return;
+
+        try
+        {
+            hubConnection = new HubConnectionBuilder()
+                .WithUrl(Navigation.ToAbsoluteUri("/chathub"))
+                .WithAutomaticReconnect()
+                .Build();
+
+            // Handle incoming messages
+            hubConnection.On<Message>("ReceiveMessage", (message) =>
+            {
+                chatMessages.Add(message);
+                InvokeAsync(StateHasChanged);
+            });
+
+            // Handle user joined
+            hubConnection.On<string>("UserJoined", (user) =>
+            {
+                onlineUsers.Add(user);
+                systemNotifications.Add($"{user} joined the chat at {DateTime.Now:HH:mm:ss}");
+                InvokeAsync(StateHasChanged);
+            });
+
+            // Handle user left
+            hubConnection.On<string>("UserLeft", (user) =>
+            {
+                onlineUsers.Remove(user);
+                systemNotifications.Add($"{user} left the chat at {DateTime.Now:HH:mm:ss}");
+                InvokeAsync(StateHasChanged);
+            });
+
+            hubConnection.Reconnecting += (error) =>
+            {
+                connectionStatus = "Reconnecting...";
+                InvokeAsync(StateHasChanged);
+                return Task.CompletedTask;
+            };
+
+            hubConnection.Reconnected += (connectionId) =>
+            {
+                connectionStatus = "Connected";
+                InvokeAsync(StateHasChanged);
+                return Task.CompletedTask;
+            };
+
+            hubConnection.Closed += async (error) =>
+            {
+                connectionStatus = "Disconnected";
+                isConnected = false;
+                await InvokeAsync(StateHasChanged);
+            };
+
+            await hubConnection.StartAsync();
+            await hubConnection.SendAsync("JoinChat", username);
+
+            isConnected = true;
+            connectionStatus = "Connected";
+            onlineUsers.Add(username);
+        }
+        catch (Exception ex)
+        {
+            connectionStatus = $"Error: {ex.Message}";
+            systemNotifications.Add($"Connection error: {ex.Message}");
+        }
+    }
+
+    private async Task SendMessageAsync()
+    {
+        if (string.IsNullOrWhiteSpace(messageInput) || hubConnection == null || !isConnected)
+            return;
+
+        try
+        {
+            await hubConnection.SendAsync("SendMessage", username, messageInput);
+            messageInput = string.Empty;
+        }
+        catch (Exception ex)
+        {
+            systemNotifications.Add($"Error sending message: {ex.Message}");
+        }
+    }
+
+    private async Task LeaveChat()
+    {
+        if (hubConnection != null)
+        {
+            await hubConnection.StopAsync();
+            await hubConnection.DisposeAsync();
+            hubConnection = null;
+        }
+
+        isConnected = false;
+        connectionStatus = "Disconnected";
+        chatMessages.Clear();
+        systemNotifications.Clear();
+        onlineUsers.Clear();
+        messageInput = string.Empty;
+    }
+
+    private async Task HandleMessageKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !string.IsNullOrWhiteSpace(messageInput))
+        {
+            await SendMessageAsync();
+        }
+    }
+
+    private void HandleUsernameKeyPress(KeyboardEventArgs e)
+    {
+        if (e.Key == "Enter" && !string.IsNullOrWhiteSpace(username))
+        {
+            _ = JoinChat();
+        }
+    }
+
+    public async ValueTask DisposeAsync()
+    {
+        if (hubConnection != null)
+        {
+            await hubConnection.DisposeAsync();
+        }
+    }
+}

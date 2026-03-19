@@ -1,0 +1,15 @@
+﻿<div class="message">@Text</div>
+
+@code {
+    [Parameter]
+    public string Text { get; set; } = string.Empty;
+}
+
+<style>
+    .message {
+        padding: 15px;
+        background-color: #e3f2fd;
+        border-left: 4px solid #2196f3;
+        margin: 10px 0;
+    }
+</style>
